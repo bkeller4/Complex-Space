@@ -38,7 +38,7 @@ Use **Tools > Complex Space > Open Elliptic Exploration / Open Hyperbolic Explor
 
 The spherical space has a finite total extent and closes around itself, with no boundary wall. The hyperbolic layout has no designed outer edge: it reuses **109 nearby terrain cells** and shifts the local coordinate frame as the player crosses cells. It renders a finite neighborhood rather than allocating infinite terrain. The edge of a Poincaré coordinate chart represents distance, not a physical wall.
 
-Both scenes have matching player and landmark sizes, six stone columns with distinct colored markers, and a grass grid that makes changes in perspective easier to compare. The original Hyperbolica trampoline mesh and sound are reused; its bounce behavior is reconstructed.
+Both scenes have matching player and landmark sizes, six stone columns with distinct colored markers, and textured grass without grid lines. The columns provide orientation cues as perspective changes. The original Hyperbolica trampoline mesh and sound are reused; its bounce behavior is reconstructed.
 
 The ball uses a custom surface simulation rather than a Unity Rigidbody. Between impacts it follows a **geodesic**—the straightest path in that geometry—and transports its direction along that path. It stays on the ground, slows with friction, visually rolls, and reflects off columns with reduced speed. Jumping or bouncing does not lift the ball when you kick it.
 

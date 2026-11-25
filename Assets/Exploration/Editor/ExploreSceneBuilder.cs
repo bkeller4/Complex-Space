@@ -15,7 +15,6 @@ public static class ExploreSceneBuilder
     const int GroundSubdivisions = 40;
     const int GrassTextureSize = 256;
     const int GrassNoiseSeed = 4821;
-    const int GridSpacingPixels = 32;
     const float GrassNoiseAmplitude = 0.09f;
     const int ColumnCount = 6;
     const float ColumnDistance = 0.65f;
@@ -351,30 +350,37 @@ public static class ExploreSceneBuilder
         return SaveGeneratedAsset(mesh, "GrassSurface.asset");
     }
 
+    /// <summary>Updates the shared grass without rebuilding either scene.</summary>
+    [MenuItem("Tools/Complex Space/Refresh Exploration Grass")]
+    public static void RefreshExplorationGrass()
+    {
+        CreateGrassTexture();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Explore] Updated both exploration scenes to grass without grid lines.");
+    }
+
     static Texture2D CreateGrassTexture()
     {
         var texture = new Texture2D(GrassTextureSize, GrassTextureSize)
         {
-            name = "Grass with orientation grid",
+            name = "Exploration grass",
             wrapMode = TextureWrapMode.Repeat
         };
         var random = new System.Random(GrassNoiseSeed);
 
-        // Grass remains visible between narrow, regular orientation lines.
+        // Keep the existing grass variation without drawing orientation lines.
         for (int y = 0; y < GrassTextureSize; y++)
         {
             for (int x = 0; x < GrassTextureSize; x++)
             {
                 float noise = (float)random.NextDouble() * GrassNoiseAmplitude;
-                bool gridLine = x % GridSpacingPixels < 1 || y % GridSpacingPixels < 1;
-                var color = gridLine
-                    ? new Color(0.48f, 0.57f, 0.32f)
-                    : new Color(0.27f + noise, 0.43f + noise, 0.16f + noise);
+                var color = new Color(0.27f + noise, 0.43f + noise, 0.16f + noise);
                 texture.SetPixel(x, y, color);
             }
         }
 
         texture.Apply();
+        // Retain the asset path and GUID so both saved scenes keep their references.
         return SaveGeneratedAsset(texture, "GrassGrid.asset");
     }
 }

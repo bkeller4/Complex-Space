@@ -385,7 +385,7 @@ public class ExploreSpace : MonoBehaviour
         GUI.Label(new Rect(28, Screen.height - 80, 550, 25),
             "WASD move · Space jump · click to kick · B recall ball · R reset · Esc pause");
         GUI.Label(new Rect(28, Screen.height - 55, 550, 25),
-            "Step onto the central trampoline. Follow the grid and the six colored stone columns.");
+            "Step onto the central trampoline. Use the six colored stone columns to find your bearings.");
     }
 
     void DrawPauseMenu()
